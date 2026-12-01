@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year Wave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* VOICE: warm coach, calm and honest, a quiet hour with yourself
+   IDEA: a year end journal that turns pages one question at a time
+   PICTURE: the live wheel of life radar and the G-WAVE goal cards
+   COLOUR and TYPE: ultramarine field, sun yellow accent, pink support; Unbounded titles, Onest body
+   LAYOUT: colour band with title and step chips, one calm card column, wheel beside sliders on wide screens */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ff,#0e0f22);--card:light-dark(#fff,#181936);--ink:light-dark(#16162c,#efeffd);
+--mute:light-dark(#5b5b78,#a8a8c9);--line:light-dark(#e2e0f4,#2d2e55);--soft:light-dark(#f0efff,#202145);
+--pri:light-dark(#3833d6,#9a97ff);--band:light-dark(#3833d6,#24218f);--sun:#ffc83d;--pink:#ff7aa2;
+--w:#1f6fd1;--a:#c8475f;--v:#e89a26;--e:#5f9440}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{background:var(--band);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;
+background:radial-gradient(circle at 35% 35%,var(--sun),#ff9a3d 55%,transparent 72%);opacity:.9;pointer-events:none}
+.top{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(28px,5vw,44px)}
+.sub{opacity:.85;margin:8px 0 0;max-width:560px}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:99px;padding:4px}
+.lang button{border:0;background:none;color:#fff;font:600 14px Onest,sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer;min-height:36px}
+.lang button.on{background:#fff;color:#2a27a8}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:none}
+.steps button{flex:none;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:500 14px Onest,sans-serif;
+padding:9px 14px;border-radius:99px;cursor:pointer;min-height:40px;opacity:.75}
+.steps button.done{opacity:1}.steps button.on{background:var(--sun);color:#16162c;border-color:var(--sun);opacity:1}
+.bar{height:5px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .4s}
+main{max-width:980px;margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,40px)}
+.kick{color:var(--pri);font-weight:600;font-size:14px;margin:0 0 8px}
+h2{font-size:clamp(24px,3.6vw,34px)}
+.lead{color:var(--mute);font-size:17px;max-width:66ch;margin:12px 0 24px}
+.f{display:block;margin:0 0 18px}.f>span{display:block;font-weight:600;margin-bottom:6px}
+.f small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin:-2px 0 6px}
+textarea,input[type=text],input[type=number],input[type=date],select{width:100%;font:16px/1.5 Onest,sans-serif;color:var(--ink);
+background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 45%,transparent);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px;align-items:start}
+.sl{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.4em;gap:10px;align-items:center;margin:0 0 12px}
+.sl output{font:700 18px Unbounded,sans-serif;text-align:right;color:var(--pri)}
+.sl .was{grid-column:2/4;font-size:13px;color:var(--mute);margin-top:-10px}
+input[type=range]{width:100%;accent-color:var(--pri);height:28px}
+.fig{position:relative;aspect-ratio:1.08;max-width:440px;margin:0 auto}
+.fig svg{width:100%;height:100%;display:block}
+.legend{display:flex;gap:16px;justify-content:center;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{margin-top:26px;background:color-mix(in srgb,var(--sun) 22%,var(--card));border-radius:18px;padding:16px 18px}
+.tip b{display:block;margin-bottom:4px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:12px 22px;font:600 16px Onest,sans-serif;cursor:pointer;min-height:46px;background:var(--pri);color:#fff}
+:root[data-theme=dark] .btn,.btn{color:light-dark(#fff,#0e0f22)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:14px;min-height:38px}
+.goal{border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 20px;background:var(--soft)}
+.goal h3{font-size:18px}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.q .f{margin:0;border-radius:16px;padding:12px;background:var(--card);border-top:5px solid var(--c)}
+.q .f>span{color:var(--c)}
+.smart{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.smart label{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:38px}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin:0 0 22px}
+.method div{border-radius:16px;padding:12px 14px;color:#fff;background:var(--c)}
+.method b{font:700 20px Unbounded,sans-serif;display:block}
+.method span{font-size:14px;opacity:.95}
+.sum h3{font-size:18px;margin:26px 0 8px}
+.sum p{margin:4px 0;white-space:pre-wrap}
+.sum .lbl{color:var(--mute);font-size:14px;margin-top:10px}
+.words{display:flex;gap:10px;flex-wrap:wrap}
+.words span{background:var(--pink);color:#2b0a16;border-radius:99px;padding:6px 14px;font-weight:600}
+.empty{color:var(--mute);font-style:italic}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:14px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 40px}
+footer a{color:var(--pri)}
+ul.how{padding-left:20px;margin:0 0 20px}ul.how li{margin:4px 0}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){.sl{grid-template-columns:minmax(0,7em) 1fr 2em}}
+</style>
+</head>
+<body>
+<header class="band"><div class="top">
+  <div class="row"><div><h1 id="h1">Year Wave</h1><p class="sub" id="sub"></p></div>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
+  <nav class="steps" id="steps"></nav>
+  <div class="bar"><i id="prog"></i></div>
+</div></header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<script>
+{
+const AREAS=['health','career','money','love','people','growth','fun','home'];
+const STEPS=['start','wheel','review','retro','words','future','goals','summary'];
+const T={
+ru:{sub:'Коучинговый путеводитель: подведи итоги года и выбери, куда идти дальше.',
+step:'Шаг',next:'Дальше',back:'Назад',tip:'Подсказка коуча',
+chips:['Старт','Колесо','Год','Ретро','Слова','Будущее','Цели','Итог'],
+areas:{health:'Здоровье',career:'Работа и дело',money:'Финансы',love:'Отношения',people:'Семья и друзья',growth:'Развитие',fun:'Отдых и радость',home:'Дом и среда'},
+now:'Сейчас',goal:'Хочу',was:'сейчас',
+s:{
+start:{m:'Настройка',t:'Время оглянуться и шагнуть',l:'Найди тихий час. Налей чай. Здесь нет правильных ответов, есть только твои.',tip:'Пиши так, как говоришь с близким другом. Честность важнее красоты.'},
+wheel:{m:'Колесо баланса',t:'Где ты сейчас?',l:'Оцени каждую сферу от 0 до 10. Десять значит «полностью доволен».',tip:'Первая цифра, которая пришла в голову, обычно самая честная. Не спорь с ней.'},
+review:{m:'Обзор года',t:'Каким был твой год?',l:'Вспомни год по месяцам. Загляни в календарь, фото и заметки, если хочешь.',tip:'Трудные моменты тоже часть истории. Спроси себя: чему они меня научили?'},
+retro:{m:'Start · Stop · Continue',t:'Что взять с собой?',l:'Классическая ретроспектива: что начать, что прекратить, что продолжить. И что оставить в прошлом году.',tip:'Отпустить не значит забыть. Это значит перестать тащить с собой.'},
+words:{m:'Метафора года',t:'Год в трёх словах',l:'Короткие формулы помогают увидеть главное.',tip:'Если слова не идут, представь, что рассказываешь о годе ребёнку.'},
+future:{m:'Видение',t:'Каким будет следующий год?',l:'Отметь, где хочешь быть в каждой сфере через год. Потом напиши письмо себе из будущего.',tip:'Не нужно поднимать всё сразу. Одна сфера на +2 часто тянет за собой остальные.'},
+goals:{m:'G-WAVE · SMART · Если…то',t:'Твои цели',l:'Для каждой цели пройди по кругу G-WAVE. Лучше 3 живые цели, чем 10 на бумаге.',tip:'Первый шаг должен быть таким маленьким, чтобы его можно было сделать на этой неделе.'},
+summary:{m:'Итог',t:'Твой год на одной странице',l:'Перечитай. Сохрани. Вернись к этому через три месяца.',tip:'Поставь напоминание в календарь на конец марта: открыть эту страницу и сверить курс.'}},
+name:'Как тебя зовут?',year:'Какой год подводим?',how:['Займёт 40–60 минут, можно в несколько подходов.','Всё сохраняется автоматически только в твоём браузере. Никто, кроме тебя, не видит ответы.','Чтобы перенести на другое устройство, используй код резервной копии на последнем шаге.'],
+wheelNote:'Какая сфера, если поднять её на 2 балла, улучшит остальные?',
+rv:{wins:['Главные победы','Три события, которыми ты гордишься'],hard:['Самое трудное','Что было тяжело и как ты справился'],helped:['Что помогало','Люди, привычки, места, мысли'],lessons:['Уроки года','Что ты теперь знаешь о себе'],grateful:['Благодарность','Кому и за что ты благодарен'],surprise:['Неожиданное','Что удивило тебя в этом году']},
+rt:{start:['Start: начну','Что стоит начать делать?'],stop:['Stop: прекращу','Что забирает силы и не даёт ничего взамен?'],cont:['Continue: продолжу','Что работает и заслуживает продолжения?'],letgo:['Оставляю в этом году','Обиды, ожидания, привычки, роли']},
+wd:{w:'Три слова о годе',book:'Если бы год был книгой, как бы она называлась?',color:'Какого цвета был год и почему?'},
+ft:{word:'Слово следующего года',wordH:'Одно слово как ориентир: «спокойствие», «смелость», «фокус»…',letter:'Письмо себе из будущего',letterH:'31 декабря. Что произошло за год? Что ты чувствуешь? Чем гордишься?'},
+gw:{G:['Цель','Какова твоя цель?'],W:['Почему','Почему это важно для тебя?'],A:['Действия','Какие действия ты предпримешь?'],V:['Визуализация','Что произойдёт, когда ты достигнешь цели?'],E:['Поддержка','Чья поддержка тебе понадобится?']},
+smart:'Проверка SMART',sm:{s:'Конкретная',m:'Измеримая',a:'Достижимая',r:'Значимая',t:'Со сроком'},
+first:'Первый шаг',firstH:'Что сделаю на этой неделе',date:'Срок',area:'Сфера',obst:'Если… то…',obstH:'Если случится [препятствие], то я [действие]',
+add:'Добавить цель',del:'Убрать',goalN:'Цель',max:'Максимум 5 целей. Фокус важнее количества.',
+copy:'Скопировать итог текстом',copied:'Скопировано',backup:'Скопировать код копии',restore:'Восстановить из кода',restoreH:'Вставь код резервной копии сюда',restoreOk:'Готово, данные восстановлены',restoreBad:'Код не подошёл',reset:'Начать заново',resetSure:'Точно стереть всё? Нажми ещё раз',
+sumWheel:'Колесо баланса',sumYear:'Год',sumRetro:'Ретро',sumFuture:'Будущее',sumGoals:'Цели',empty:'пока пусто',
+saveNote:'Сохраняется автоматически в этом браузере.',foot:'Бесплатный инструмент от',methods:'Методики: колесо баланса, Start/Stop/Continue, письмо из будущего, G-WAVE, SMART, планы «если…то».'},
+en:{sub:'A coaching guide to close your year with care and choose where to go next.',
+step:'Step',next:'Next',back:'Back',tip:'Coach tip',
+chips:['Start','Wheel','Year','Retro','Words','Future','Goals','Summary'],
+areas:{health:'Health',career:'Work and career',money:'Money',love:'Relationship',people:'Family and friends',growth:'Growth',fun:'Rest and joy',home:'Home and space'},
+now:'Now',goal:'Want',was:'now',
+s:{
+start:{m:'Setup',t:'Time to look back and leap forward',l:'Find a quiet hour. Make some tea. There are no right answers here, only yours.',tip:'Write the way you talk to a close friend. Honesty beats polish.'},
+wheel:{m:'Wheel of Life',t:'Where are you now?',l:'Rate each area from 0 to 10. Ten means fully satisfied.',tip:'The first number that comes to mind is usually the honest one. Do not argue with it.'},
+review:{m:'Year review',t:'What was your year like?',l:'Walk through the year month by month. Check your calendar, photos and notes if you like.',tip:'Hard moments are part of the story too. Ask yourself: what did they teach me?'},
+retro:{m:'Start · Stop · Continue',t:'What do you take with you?',l:'A classic retrospective: what to start, stop and continue. And what to leave in this year.',tip:'Letting go does not mean forgetting. It means you stop carrying it.'},
+words:{m:'Year metaphor',t:'The year in three words',l:'Short formulas help you see what really mattered.',tip:'If words do not come, imagine telling a child about your year.'},
+future:{m:'Vision',t:'What will next year look like?',l:'Mark where you want to be in each area a year from now. Then write a letter from your future self.',tip:'You do not need to raise everything. One area up by 2 often lifts the others.'},
+goals:{m:'G-WAVE · SMART · If…then',t:'Your goals',l:'Take each goal around the G-WAVE circle. Three living goals beat ten on paper.',tip:'Make the first step small enough to do this week.'},
+summary:{m:'Summary',t:'Your year on one page',l:'Read it again. Save it. Come back in three months.',tip:'Set a calendar reminder for the end of March: open this page and check your course.'}},
+name:'What is your name?',year:'Which year are you reviewing?',how:['Takes 40 to 60 minutes, you can do it in several sittings.','Everything saves automatically, only in your browser. Nobody else sees your answers.','To move to another device, use the backup code on the last step.'],
+wheelNote:'Which area, raised by 2 points, would improve the others?',
+rv:{wins:['Biggest wins','Three moments you are proud of'],hard:['The hardest part','What was tough and how you got through'],helped:['What helped','People, habits, places, thoughts'],lessons:['Lessons of the year','What you now know about yourself'],grateful:['Gratitude','Who are you thankful to, and for what'],surprise:['Surprises','What surprised you this year']},
+rt:{start:['Start','What should you begin doing?'],stop:['Stop','What drains you and gives nothing back?'],cont:['Continue','What works and deserves to go on?'],letgo:['I leave in this year','Grudges, expectations, habits, roles']},
+wd:{w:'Three words for the year',book:'If the year were a book, what would its title be?',color:'What colour was the year, and why?'},
+ft:{word:'Word for next year',wordH:'One word as a compass: calm, courage, focus…',letter:'Letter from your future self',letterH:'It is December 31. What happened this year? How do you feel? What are you proud of?'},
+gw:{G:['Goal','What is your goal?'],W:['Why','Why does it matter to you?'],A:['Actions','What actions will you take?'],V:['Visualize','What happens when you reach it?'],E:['Engage support','Whose support will you need?']},
+smart:'SMART check',sm:{s:'Specific',m:'Measurable',a:'Achievable',r:'Relevant',t:'Time bound'},
+first:'First step',firstH:'What I will do this week',date:'Deadline',area:'Area',obst:'If… then…',obstH:'If [obstacle] happens, then I will [action]',
+add:'Add a goal',del:'Remove',goalN:'Goal',max:'Five goals at most. Focus beats quantity.',
+copy:'Copy summary as text',copied:'Copied',backup:'Copy backup code',restore:'Restore from code',restoreH:'Paste your backup code here',restoreOk:'Done, your data is back',restoreBad:'That code did not work',reset:'Start over',resetSure:'Erase everything? Click again',
+sumWheel:'Wheel of Life',sumYear:'The year',sumRetro:'Retro',sumFuture:'The future',sumGoals:'Goals',empty:'empty for now',
+saveNote:'Saves automatically in this browser.',foot:'A free tool by',methods:'Methods: Wheel of Life, Start/Stop/Continue, letter from the future, G-WAVE, SMART, if…then plans.'}};
+
+const KEY='yearwave_v1';
+const blank=()=>({lang:(navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en',step:0,name:'',year:new Date().getMonth()>=9?new Date().getFullYear():new Date().getFullYear()-1,
+ now:{},want:{},wheelNote:'',rv:{},rt:{},wd:{},ft:{},goals:[{}]});
+let st=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')st=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const L=()=>T[st.lang];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],st);
+const set=(p,v)=>{const ks=p.split('.');let o=st;ks.slice(0,-1).forEach((k,i)=>{if(o[k]==null)o[k]=/^\d+$/.test(ks[i+1])?[]:{};o=o[k]});o[ks.at(-1)]=v};
+const num=v=>typeof v==='number'?v:5;
+const main=document.getElementById('main');
+
+const ta=(p,lab,hint,rows=3)=>`<label class="f"><span>${esc(lab)}</span>${hint?`<small>${esc(hint)}</small>`:''}<textarea data-k="${p}" rows="${rows}">${esc(get(p))}</textarea></label>`;
+const tx=(p,lab,hint)=>`<label class="f"><span>${esc(lab)}</span>${hint?`<small>${esc(hint)}</small>`:''}<input type="text" data-k="${p}" value="${esc(get(p))}"></label>`;
+
+function radar(showWant){
+ const cx=220,cy=200,R=125,n=AREAS.length,a=i=>-Math.PI/2+i*2*Math.PI/n;
+ const pt=(i,v)=>[cx+Math.cos(a(i))*R*v/10,cy+Math.sin(a(i))*R*v/10];
+ const poly=src=>AREAS.map((k,i)=>pt(i,num(src[k])).join(',')).join(' ');
+ let g='';
+ for(let r=2;r<=10;r+=2)g+=`<polygon points="${AREAS.map((k,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`;
+ AREAS.forEach((k,i)=>{const[x,y]=pt(i,10);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`;
+  const c=Math.cos(a(i)),lx=cx+c*(R+16),ly=cy+Math.sin(a(i))*(R+18);
+  g+=`<text x="${lx}" y="${ly+4}" font-size="13" fill="var(--mute)" text-anchor="${Math.abs(c)<.2?'middle':c>0?'start':'end'}">${esc(L().areas[k])}</text>`});
+ if(showWant)g+=`<polygon points="${poly(st.want)}" fill="color-mix(in srgb,var(--sun) 30%,transparent)" stroke="var(--sun)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+ g+=`<polygon points="${poly(st.now)}" fill="color-mix(in srgb,var(--pri) 28%,transparent)" stroke="var(--pri)" stroke-width="2.5"/>`;
+ AREAS.forEach((k,i)=>{const[x,y]=pt(i,num(st.now[k]));g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--pri)"/>`});
+ return `<svg viewBox="0 0 440 400" role="img" aria-label="${esc(L().s.wheel.m)}">${g}</svg>`;
+}
+const legend=w=>`<div class="legend"><span><i style="background:var(--pri)"></i>${L().now}</span>${w?`<span><i style="background:var(--sun)"></i>${L().goal}</span>`:''}</div>`;
+const sliders=(src,showWas)=>AREAS.map(k=>`<div class="sl"><label for="r-${src}-${k}">${esc(L().areas[k])}</label>
+ <input type="range" min="0" max="10" step="1" id="r-${src}-${k}" data-k="${src}.${k}" value="${num(st[src][k])}"><output id="o-${src}-${k}">${num(st[src][k])}</output>
+ ${showWas?`<span class="was">${L().was}: ${num(st.now[k])}</span>`:''}</div>`).join('');
+
+const B={
+start:()=>`<div class="two"><div>${tx('name',L().name)}
+ <label class="f"><span>${L().year}</span><input type="number" data-k="year" value="${esc(st.year)}" min="2000" max="2100"></label></div>
+ <ul class="how">${L().how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>`,
+wheel:()=>`<div class="two"><div>${sliders('now')}</div><div><div class="fig" id="radar">${radar(false)}</div>${legend(false)}</div></div>${ta('wheelNote',L().wheelNote,'',2)}`,
+review:()=>`<div class="two">${Object.entries(L().rv).map(([k,[a,b]])=>ta('rv.'+k,a,b,4)).join('')}</div>`,
+retro:()=>`<div class="two">${Object.entries(L().rt).map(([k,[a,b]])=>ta('rt.'+k,a,b,4)).join('')}</div>`,
+words:()=>`<div class="two">${tx('wd.w1',L().wd.w+' · 1')}${tx('wd.w2',L().wd.w+' · 2')}${tx('wd.w3',L().wd.w+' · 3')}</div>${tx('wd.book',L().wd.book)}${ta('wd.color',L().wd.color,'',2)}`,
+future:()=>{AREAS.forEach(k=>{if(st.want[k]==null)st.want[k]=num(st.now[k])});
+ return `<div class="two"><div>${sliders('want',true)}</div><div><div class="fig" id="radar">${radar(true)}</div>${legend(true)}</div></div>
+ ${tx('ft.word',L().ft.word,L().ft.wordH)}${ta('ft.letter',L().ft.letter,L().ft.letterH,7)}`},
+goals:()=>{const g=L().gw,C={G:'var(--pri)',W:'var(--w)',A:'var(--a)',V:'var(--v)',E:'var(--e)'};
+ return `<div class="method">${'WAVE'.split('').map(x=>`<div style="--c:${C[x]}"><b>${x}</b><span>${esc(g[x][0])}</span></div>`).join('')}</div>`+
+ st.goals.map((go,i)=>`<section class="goal"><div class="row"><h3>${L().goalN} ${i+1}</h3>
+  ${st.goals.length>1?`<button class="btn ghost sm" data-del="${i}">${L().del}</button>`:''}</div>
+  <div class="two" style="margin-top:14px">${tx(`goals.${i}.G`,g.G[1])}
+  <label class="f"><span>${L().area}</span><select data-k="goals.${i}.area"><option value=""></option>${AREAS.map(k=>`<option value="${k}" ${go.area===k?'selected':''}>${esc(L().areas[k])}</option>`).join('')}</select></label></div>
+  <div class="note">${L().smart}</div><div class="smart">${Object.entries(L().sm).map(([k,v])=>`<label><input type="checkbox" data-k="goals.${i}.sm_${k}" ${go['sm_'+k]?'checked':''}>${esc(v)}</label>`).join('')}</div>
+  <div class="q">${'WAVE'.split('').map(x=>`<div style="--c:${C[x]}">${ta(`goals.${i}.${x}`,g[x][0],g[x][1],3)}</div>`).join('')}</div>
+  <div class="two" style="margin-top:16px">${tx(`goals.${i}.first`,L().first,L().firstH)}
+  <label class="f"><span>${L().date}</span><input type="date" data-k="goals.${i}.date" value="${esc(go.date)}"></label></div>
+  ${tx(`goals.${i}.ifthen`,L().obst,L().obstH)}</section>`).join('')+
+ (st.goals.length<5?`<button class="btn ghost" id="add">+ ${L().add}</button>`:`<p class="note">${L().max}</p>`)},
+summary:()=>{const P=(lab,v)=>`<p class="lbl">${esc(lab)}</p>${v?`<p>${esc(v)}</p>`:`<p class="empty">${L().empty}</p>`}`;
+ const w=[st.wd.w1,st.wd.w2,st.wd.w3].filter(Boolean);
+ return `<div class="sum"><h2 style="font-size:24px">${esc(st.name||'')} ${esc(st.year)} → ${esc(+st.year+1)}</h2>
+ <div class="two"><div><h3>${L().sumWheel}</h3><div class="fig">${radar(true)}</div>${legend(true)}</div>
+ <div><h3>${L().sumYear}</h3>${w.length?`<div class="words">${w.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+ ${st.wd.book?P(L().wd.book,st.wd.book):''}${Object.entries(L().rv).map(([k,[a]])=>P(a,st.rv[k])).join('')}</div></div>
+ <h3>${L().sumRetro}</h3><div class="two">${Object.entries(L().rt).map(([k,[a]])=>`<div>${P(a,st.rt[k])}</div>`).join('')}</div>
+ <h3>${L().sumFuture}</h3>${P(L().ft.word,st.ft.word)}${P(L().ft.letter,st.ft.letter)}
+ <h3>${L().sumGoals}</h3>${st.goals.filter(g=>g.G).map((g,i)=>`<div class="goal"><h3>${esc(g.G)}</h3>${g.area?`<p class="note">${esc(L().areas[g.area]||'')}</p>`:''}
+  ${'WAVE'.split('').map(x=>g[x]?P(L().gw[x][0],g[x]):'').join('')}${g.first?P(L().first,g.first+(g.date?' · '+g.date:'')):''}${g.ifthen?P(L().obst,g.ifthen):''}</div>`).join('')||`<p class="empty">${L().empty}</p>`}
+ <div class="tools"><button class="btn" id="cpy">${L().copy}</button><button class="btn ghost" id="bk">${L().backup}</button><button class="btn ghost" id="rs">${L().reset}</button></div>
+ <label class="f" style="margin-top:20px"><span>${L().restore}</span><textarea id="rsin" rows="2" placeholder="${esc(L().restoreH)}"></textarea></label>
+ <button class="btn ghost sm" id="rsgo">${L().restore}</button> <span class="note" id="msg" role="status"></span></div>`}};
+
+function text(){const l=L(),o=[];const add=(a,v)=>{if(v)o.push(a+': '+v)};
+ o.push(`Year Wave · ${st.name||''} ${st.year} → ${+st.year+1}`,'');
+ o.push(l.sumWheel+':');AREAS.forEach(k=>o.push(`  ${l.areas[k]}: ${num(st.now[k])} → ${num(st.want[k])}`));
+ o.push('');add(l.wd.w,[st.wd.w1,st.wd.w2,st.wd.w3].filter(Boolean).join(', '));add(l.wd.book,st.wd.book);
+ Object.entries(l.rv).forEach(([k,[a]])=>add(a,st.rv[k]));Object.entries(l.rt).forEach(([k,[a]])=>add(a,st.rt[k]));
+ o.push('');add(l.ft.word,st.ft.word);add(l.ft.letter,st.ft.letter);
+ st.goals.filter(g=>g.G).forEach((g,i)=>{o.push('',`${l.goalN} ${i+1}: ${g.G}`);'WAVE'.split('').forEach(x=>add('  '+l.gw[x][0],g[x]));add('  '+l.first,g.first&&(g.first+(g.date?' · '+g.date:'')));add('  '+l.obst,g.ifthen)});
+ return o.join('\n')}
+
+function render(){const l=L(),k=STEPS[st.step],s=l.s[k];
+ document.documentElement.lang=st.lang;document.getElementById('sub').textContent=l.sub;
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===st.lang));
+ document.getElementById('steps').innerHTML=l.chips.map((c,i)=>`<button data-go="${i}" class="${i===st.step?'on':i<st.step?'done':''}">${i+1}. ${esc(c)}</button>`).join('');
+ document.getElementById('prog').style.width=(st.step/(STEPS.length-1)*100)+'%';
+ main.innerHTML=`<article class="card"><p class="kick">${l.step} ${st.step+1}/${STEPS.length} · ${esc(s.m)}</p><h2>${esc(s.t)}</h2><p class="lead">${esc(s.l)}</p>
+ ${B[k]()}<div class="tip"><b>${l.tip}</b>${esc(s.tip)}</div>
+ <div class="nav">${st.step>0?`<button class="btn ghost" data-go="${st.step-1}">← ${l.back}</button>`:'<span></span>'}
+ ${st.step<STEPS.length-1?`<button class="btn" data-go="${st.step+1}">${l.next} →</button>`:''}</div>
+ <p class="note" style="margin-top:14px">${l.saveNote}</p></article>`;
+ document.getElementById('foot').innerHTML=`<p>${esc(l.methods)}</p><p>${l.foot} <a href="https://pustoxinsights.com" target="_blank" rel="noopener">Pustox Insights</a></p>`;
+ document.querySelector('#steps .on')?.scrollIntoView({block:'nearest',inline:'center'});save()}
+
+const flash=t=>{const m=document.getElementById('msg');if(m)m.textContent=t};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);flash(L().copied)}catch(e){const r=document.getElementById('rsin');r.value=t;r.select();flash('Ctrl+C / ⌘C')}};
+let armed=false;
+
+main.addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;
+ set(k,el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value);save();
+ if(el.type==='range'){const[src,a]=k.split('.');document.getElementById(`o-${src}-${a}`).textContent=el.value;
+  const r=document.getElementById('radar');if(r)r.innerHTML=radar(src==='want')}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){st.lang=b.dataset.l;render()}
+ else if(b.dataset.go!=null){st.step=+b.dataset.go;render();window.scrollTo({top:0,behavior:'smooth'})}
+ else if(b.dataset.del!=null){st.goals.splice(+b.dataset.del,1);render()}
+ else if(b.id==='add'){st.goals.push({});render()}
+ else if(b.id==='cpy')copy(text());
+ else if(b.id==='bk')copy(btoa(unescape(encodeURIComponent(JSON.stringify(st)))));
+ else if(b.id==='rsgo'){try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rsin').value.trim()))));
+  if(!d||!Array.isArray(d.goals))throw 0;st=Object.assign(blank(),d);st.step=STEPS.length-1;render();flash(L().restoreOk)}catch(x){flash(L().restoreBad)}}
+ else if(b.id==='rs'){if(!armed){armed=true;b.textContent=L().resetSure;setTimeout(()=>{armed=false;if(b.isConnected)b.textContent=L().reset},4000)}
+  else{const lang=st.lang;st=blank();st.lang=lang;armed=false;render()}}});
+render();
+}
+</script>
+</body>
+</html>
