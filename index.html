@@ -116,7 +116,7 @@ review:{m:'Обзор года',t:'Каким был твой год?',l:'Всп
 retro:{m:'Start · Stop · Continue',t:'Что взять с собой?',l:'Классическая ретроспектива: что начать, что прекратить, что продолжить. И что оставить в прошлом году.',tip:'Отпустить не значит забыть. Это значит перестать тащить с собой.'},
 words:{m:'Метафора года',t:'Год в трёх словах',l:'Короткие формулы помогают увидеть главное.',tip:'Если слова не идут, представь, что рассказываешь о годе ребёнку.'},
 future:{m:'Видение',t:'Каким будет следующий год?',l:'Отметь, где хочешь быть в каждой сфере через год. Потом напиши письмо себе из будущего.',tip:'Не нужно поднимать всё сразу. Одна сфера на +2 часто тянет за собой остальные.'},
-goals:{m:'G-WAVE · SMART · Если…то',t:'Твои цели',l:'Для каждой цели пройди по кругу G-WAVE. Лучше 3 живые цели, чем 10 на бумаге.',tip:'Первый шаг должен быть таким маленьким, чтобы его можно было сделать на этой неделе.'},
+goals:{m:'Мои цели',t:'Твои цели',l:'Для каждой цели пройди по кругу G-WAVE. Лучше 3 живые цели, чем 10 на бумаге.',tip:'Первый шаг должен быть таким маленьким, чтобы его можно было сделать на этой неделе.'},
 summary:{m:'Итог',t:'Твой год на одной странице',l:'Перечитай. Сохрани. Вернись к этому через три месяца.',tip:'Поставь напоминание в календарь на конец марта: открыть эту страницу и сверить курс.'}},
 name:'Как тебя зовут?',year:'Какой год подводим?',how:['Займёт 40–60 минут, можно в несколько подходов.','Всё сохраняется автоматически только в твоём браузере. Никто, кроме тебя, не видит ответы.','Чтобы перенести на другое устройство, используй код резервной копии на последнем шаге.'],
 wheelNote:'Какая сфера, если поднять её на 2 балла, улучшит остальные?',
@@ -143,7 +143,7 @@ review:{m:'Year review',t:'What was your year like?',l:'Walk through the year mo
 retro:{m:'Start · Stop · Continue',t:'What do you take with you?',l:'A classic retrospective: what to start, stop and continue. And what to leave in this year.',tip:'Letting go does not mean forgetting. It means you stop carrying it.'},
 words:{m:'Year metaphor',t:'The year in three words',l:'Short formulas help you see what really mattered.',tip:'If words do not come, imagine telling a child about your year.'},
 future:{m:'Vision',t:'What will next year look like?',l:'Mark where you want to be in each area a year from now. Then write a letter from your future self.',tip:'You do not need to raise everything. One area up by 2 often lifts the others.'},
-goals:{m:'G-WAVE · SMART · If…then',t:'Your goals',l:'Take each goal around the G-WAVE circle. Three living goals beat ten on paper.',tip:'Make the first step small enough to do this week.'},
+goals:{m:'My goals',t:'Your goals',l:'Take each goal around the G-WAVE circle. Three living goals beat ten on paper.',tip:'Make the first step small enough to do this week.'},
 summary:{m:'Summary',t:'Your year on one page',l:'Read it again. Save it. Come back in three months.',tip:'Set a calendar reminder for the end of March: open this page and check your course.'}},
 name:'What is your name?',year:'Which year are you reviewing?',how:['Takes 40 to 60 minutes, you can do it in several sittings.','Everything saves automatically, only in your browser. Nobody else sees your answers.','To move to another device, use the backup code on the last step.'],
 wheelNote:'Which area, raised by 2 points, would improve the others?',
@@ -250,7 +250,7 @@ function render(){const l=L(),k=STEPS[st.step],s=l.s[k];
  <div class="nav">${st.step>0?`<button class="btn ghost" data-go="${st.step-1}">← ${l.back}</button>`:'<span></span>'}
  ${st.step<STEPS.length-1?`<button class="btn" data-go="${st.step+1}">${l.next} →</button>`:''}</div>
  <p class="note" style="margin-top:14px">${l.saveNote}</p></article>`;
- document.getElementById('foot').innerHTML=`<p>${esc(l.methods)}</p><p>${l.foot} <a href="https://pustoxinsights.com" target="_blank" rel="noopener">Pustox Insights</a></p>`;
+ document.getElementById('foot').innerHTML=`<p>${l.foot} <a href="https://pustoxinsights.com" target="_blank" rel="noopener">Pustox Insights</a></p>`;
  document.querySelector('#steps .on')?.scrollIntoView({block:'nearest',inline:'center'});save()}
 
 const flash=t=>{const m=document.getElementById('msg');if(m)m.textContent=t};
